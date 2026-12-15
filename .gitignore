@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+internal/
+node_modules/
+.next/
+.vercel/
+artifacts/
+cache/
+coverage/
+types/
+.DS_Store
+dist/
