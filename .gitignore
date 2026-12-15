@@ -11,3 +11,4 @@ coverage/
 types/
 .DS_Store
 dist/
+.claude/
