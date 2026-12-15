@@ -172,7 +172,7 @@ export function RoomScreen({ roomId }: { roomId: bigint }) {
         ))}
       {room.phase === Phase.Guessing &&
         (actor !== null ? (
-          <Guess key={`${room.round}-${actor}-${epoch}`} room={room} seat={actor} seal={seals[actor]} player={locals.get(actor)!} onDone={refresh} />
+          <Guess key={`${room.round}-${actor}-${seals[actor]?.stage ?? 0}-${epoch}`} room={room} seat={actor} seal={seals[actor]} player={locals.get(actor)!} onDone={refresh} />
         ) : (
           <Waiting room={room} seals={seals} locals={locals} text={copy.board.waitingFor} onChange={refresh} />
         ))}
