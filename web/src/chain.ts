@@ -131,6 +131,27 @@ export const connectedOwnPlayer = () => ownPlayer;
 
 const sdks = new Map<Address, ZamaSDK>();
 
+/**
+ * RELAYER_ATTEMPTS bounds retries of relayer reads. Right after a reveal or a
+ * seal is mined, the relayer can briefly answer "not ready" while the
+ * coprocessor catches up (seen live on Sepolia). Reads are idempotent, so
+ * they are retried with exponential backoff and jitter; writes never are.
+ */
+const RELAYER_ATTEMPTS = 5;
+const RELAYER_BACKOFF_MS = 2500;
+
+async function withRelayerRetry<T>(read: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await read();
+    } catch (error) {
+      const isRefusal = (error as { name?: string }).name === 'NotEntitledError';
+      if (isRefusal || attempt === RELAYER_ATTEMPTS) throw error;
+      const delay = RELAYER_BACKOFF_MS * 2 ** (attempt - 1) * (0.75 + Math.random() / 2);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
 
 function sdkFor(player: Player): ZamaSDK {
   const cached = sdks.get(player.address);
@@ -149,7 +170,9 @@ function sdkFor(player: Player): ZamaSDK {
 /** decryptPrivate user-decrypts one handle this player is allowed to read. */
 export async function decryptPrivate(player: Player, handle: Hex): Promise<number> {
   try {
-    const values = await sdkFor(player).decryption.decryptValues([{ encryptedValue: handle, contractAddress: HUNCH_ADDRESS }]);
+    const values = await withRelayerRetry(() =>
+      sdkFor(player).decryption.decryptValues([{ encryptedValue: handle, contractAddress: HUNCH_ADDRESS }]),
+    );
     return Number(Object.values(values)[0]);
   } catch (error) {
     throw toPlayError(error);
@@ -222,7 +245,7 @@ export async function settleRound(player: Player, roomId: bigint, onStep: OnStep
   onStep('decrypting');
   let decrypted;
   try {
-    decrypted = await sdkFor(player).decryption.decryptPublicValues([...handles]);
+    decrypted = await withRelayerRetry(() => sdkFor(player).decryption.decryptPublicValues([...handles]));
   } catch (error) {
     throw toPlayError(error);
   }
