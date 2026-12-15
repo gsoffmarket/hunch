@@ -8,5 +8,8 @@
   "dependencies": {
     "@zama-fhe/sdk": "3.9.2",
     "viem": "2.55.19"
+  },
+  "overrides": {
+    "ws": "^8.22.3"
   }
 }
