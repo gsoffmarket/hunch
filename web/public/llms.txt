@@ -1,0 +1,24 @@
+# Hunch
+
+> A party guessing game on Sepolia. The contract draws a secret target with Zama FHE so nobody chose it and only the Psychic can read it. Guesses are sealed, each guesser gets one private nudge, and the contract checks a decryption proof before scoring. Not audited, endorsed or operated by Zama.
+
+- Play: https://hunch-jet.vercel.app
+- Contract: 0xF42cb62318e9901fa0D262d90a17Da296037c30B on Sepolia (chain id 11155111), verified on Blockscout and Sourcify
+- Source: https://github.com/gsoffmarket/hunch
+
+## Pages
+
+- [How it's fair](https://hunch-jet.vercel.app/how): who can read what, when it opens, and the trust limits
+- [Public stats](https://hunch-jet.vercel.app/stats): rooms, settled rounds and recent receipts, read from the contract
+- [A round receipt](https://hunch-jet.vercel.app/room/5/round/1): every transaction, the ordered handles and a score check
+
+## Rules
+
+- The dial has 64 notches (0 to 63). Within 2 notches of the target scores 4, within 5 scores 3, within 8 scores 2.
+- The Psychic scores the guessers' average, rounded half up. Ghosts never score for the Psychic.
+- A room plays five rounds with the Psychic rotating. Each phase has a 10-minute deadline.
+
+## Docs
+
+- [README](https://github.com/gsoffmarket/hunch#readme)
+- [Architecture](https://github.com/gsoffmarket/hunch/blob/main/docs/architecture.md)
