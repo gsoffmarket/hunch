@@ -1,0 +1,22 @@
+{
+  "ranAt": "2026-12-14T23:25Z",
+  "runner": "node checks/access.ts (Node, @zama-fhe/sdk 3.9.2, node() relayer transport)",
+  "chainId": 11155111,
+  "probe": "0x18db0c05BcC8C01A3eA418B619ff581e8d31cAC2",
+  "drawer": "0x56dA4429A108971ee5c8AD74DEbcAC00b2C506e9",
+  "stranger": "0xf3Cf13eAc972C15982d08df82f9c858363D2BE0D",
+  "drawTx": "0x2c7514cb179716d5a81f57e9c1ee4d39a395308929da6b3592c6b784f2396efa",
+  "handle": "0xa198e97cca2527397b97448688c4a8f9c6861ad62dff0000000000aa36a70200",
+  "drawMs": 9755,
+  "userDecryptMs": 4972,
+  "userDecryptValue": 17,
+  "strangerRefused": true,
+  "strangerError": "NotEntitledError: Account 0xf3Cf13eAc972C15982d08df82f9c858363D2BE0D is not entitled to decrypt encrypted value 0xa198e97cca2527397b97448688c4a8f9c6861ad62dff0000000000aa36a70200 on contract 0x18db0c05BcC8C01A3eA418B619ff581e8d31cAC2.",
+  "openTx": "0x8e6e8a40180cbbbfaa4a0caa8ae71feed3b6e38937e622c231d05c86a211d71c",
+  "publicDecryptMs": 2762,
+  "settleTx": "0x681ab8b5deb7f8ffc4d0573bcacb6eb3945c8064ef048e8c24765c9aa746f013",
+  "settleStatus": "success",
+  "settleMs": 9767,
+  "settledValue": 17,
+  "privateMatchesPublic": true
+}
