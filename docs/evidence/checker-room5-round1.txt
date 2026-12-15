@@ -1,0 +1,8 @@
+Hunch 0xF42cb62318e9901fa0D262d90a17Da296037c30B · room 5 · round 1
+target drawn   0xa94119c01ba8da8516f75e6d4d342f2cc64cbba3359d2006e8aa00e0cf8d24bb
+seals opened   0x3140c24759be9534f5e74bfa336ef56cbceecb96457807f9844f3a3758cdd774
+proof checked  0xa221ba45ef43a0a20a9dfd373bb2f93d11210973ea1ac230939b0d94c97e1dc0
+PASS  reveal list is target, seals in seat order, then ghosts  (3 handles)
+PASS  target matches the relayer  (target 52)
+PASS  seat 2: guesses and points  (first 35, final 48, points 3)
+PASS  Psychic scores the guessers’ average, rounded half up  (3)

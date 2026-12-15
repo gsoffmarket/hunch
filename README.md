@@ -67,9 +67,9 @@ A stalled room can be expired by anyone after the deadline. Its target is never 
 | Public decryption with proof | 2.8 s |
 | Settle with `checkSignatures` (transaction to receipt) | 9.8 s |
 
-**Live paths** ([transcript](docs/evidence/live-paths-sepolia.log)): a guesser is refused the target; a second guesser is refused another guesser's nudge while the owner reads it; `openReveal` reverts before the deadline.
+**Live paths** ([transcript](docs/evidence/live-paths-sepolia.json)): a guesser is refused the target; a second guesser is refused another guesser's nudge while the owner reads it; `openReveal` reverts before the deadline and a seal reverts after it; after the deadline anyone opens and settles the round and the silent guesser scores 0; a second settle reverts; an expired room's target cannot be publicly decrypted.
 
-**Independent checker.** [`checks/checker.ts`](checks/checker.ts) shares no code with the app. It rebuilds the reveal list from events, public-decrypts through the relayer with a throwaway key and recomputes every score. It passes on every settled round ([room 1, round 1](docs/evidence/checker-room1-round1.txt), [round 2](docs/evidence/checker-room1-round2.txt)).
+**Independent checker.** [`checks/checker.ts`](checks/checker.ts) shares no code with the app. It rebuilds the reveal list from events, public-decrypts through the relayer with a throwaway key and recomputes every score. It passes on every settled round: [room 1, round 1](docs/evidence/checker-room1-round1.txt) and [round 2](docs/evidence/checker-room1-round2.txt) (pass-and-play), [room 2](docs/evidence/checker-room2-round1.txt) (deadline reveal), [room 5](docs/evidence/checker-room5-round1.txt) (two separate clients).
 
 **Contract tests** (`npx hardhat test`, 16 passing):
 

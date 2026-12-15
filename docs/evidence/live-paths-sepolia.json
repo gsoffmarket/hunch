@@ -1,0 +1,24 @@
+{
+  "timeoutRoom": "2",
+  "guesserReadsTarget": "NotEntitledError: Account 0xf3Cf13eAc972C15982d08df82f9c858363D2BE0D is not entitled to decrypt encrypted value 0x5ffe0675d82b0104c89f0b0b6207d18ef15cacc2a5ff0000000000aa36a70200",
+  "otherGuesserReadsNudge": "NotEntitledError: Account 0x31268765deEd89670ca8aEC52018E25407A8113a is not entitled to decrypt encrypted value 0xc656cd2f05679400927528b190f4da20fa4f0f3a46ff0000000000aa36a70200",
+  "ownerReadsNudge": 1,
+  "openRevealEarly": "ContractFunctionExecutionError: The contract function \"openReveal\" reverted.",
+  "expireRoom": "4",
+  "lateSeal": "ContractFunctionExecutionError: The contract function \"lockGuess\" reverted.",
+  "openRevealTx": "0xe8a6709167f478de6bf61b4c7fb3d55fe21cd8817ed9fe88b4d9dbb7d15216f1",
+  "settleTx": "0x74a994f5b8561a67ee5d7693bf362dea81b1b4770bdc78c60fcae0f6d93619c8",
+  "timeoutFinalGuesses": [
+    255,
+    20,
+    255
+  ],
+  "timeoutPoints": [
+    0,
+    0,
+    0
+  ],
+  "doubleSettle": "ContractFunctionExecutionError: The contract function \"settle\" reverted.",
+  "expireTx": "0x01f9b1c1145b9e4bb2fcb7524b8476bc77d5d1026e0109005bb0cbabcb55447e",
+  "expiredTargetPublicRead": "DecryptionFailedError: Public decryption failed"
+}
